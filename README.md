@@ -163,8 +163,11 @@ The firmware runs a deterministic 5-stage loop in `vibrowatch_cpp_v7.ino` / `vib
    - Subtracts DC mean, multiplies by `AC_GAIN = 6.0`, and zero-pads from 64 to `FFT_SIZE = 256` (`FREQ_RES = 3.90625 Hz/bin`).
    - Applies a **Hamming window** (`FFT_WIN_TYP_HAMMING`), computes forward FFT via `arduinoFFT`, and converts complex output to magnitude.
    - Scans bins `2..127` for the peak bin (`peak_bin`).
-   - Applies **parabolic interpolation** across `(peak_bin - 1, peak_bin, peak_bin + 1)` when `3 <= peak_bin < 127` for sub-bin frequency resolution:
-     $$p = \frac{1}{2} \cdot \frac{\alpha - \gamma}{\alpha - 2\beta + \gamma}, \quad f_{\text{dom}} = (\text{peak\_bin} + p) \cdot \Delta f$$
+  - Applies **parabolic interpolation** across `(peak_bin - 1, peak_bin, peak_bin + 1)` when `3 <= peak_bin < 127` for sub-bin frequency resolution:
+
+    ```math
+    p = \frac{1}{2} \cdot \frac{\alpha - \gamma}{\alpha - 2\beta + \gamma}, \quad f_{\text{dom}} = (\text{peak\_bin} + p) \cdot \Delta f
+    ```
    - Ignores peaks with `dominant_freq <= 10.0 Hz`.
 5. **State Machine & Event-Driven OLED:** Updates the SSD1306 display only when `oled_dirty` is set to avoid unnecessary I²C traffic.
 

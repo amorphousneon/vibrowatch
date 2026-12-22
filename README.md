@@ -67,12 +67,6 @@ STM32 Blue Pill (PA0 ADC, 1000 Hz phase-locked)
 | `SCL` | `PB6` |
 | `SDA` | `PB7` |
 
-#### Active Buzzer → STM32 Blue Pill
-| Buzzer | STM32 Blue Pill |
-| :--- | :--- |
-| `+` (Positive) | `PA1` |
-| `-` (Negative) | Common `GND` |
-
 #### LM358 Op-Amp
 | LM358 Pin | Name | Connection |
 | :--- | :--- | :--- |
@@ -100,7 +94,7 @@ All components below meet at a single breadboard row (**Signal Node**) feeding *
 
 ### Circuit Diagrams
 
-#### 1. STM32 Blue Pill ↔ CP2102, OLED & Active Buzzer
+#### 1. STM32 Blue Pill ↔ CP2102 and OLED 
 ```text
  +-------------+                        +-----------------+
  |   CP2102    |                        | STM32 BLUE PILL |
@@ -115,11 +109,11 @@ All components below meet at a single breadboard row (**Signal Node**) feeding *
                         |               | 3.3V +----------> [+3.3V RAIL]
                         |               | PB6  +----------> OLED SCL
                         |               | PB7  +----------> OLED SDA
-                        |               | PA1  +----------> BUZZER (+)
+                        |               | PA1  +----------> 
                         |               | PA0  +<---------- LM358 PIN 1
                         |               +-----------------+
                         |
-                        +---> [COMMON GND RAIL] (OLED, Buzzer -, LM358)
+                        +---> [COMMON GND RAIL] (OLED & LM358)
 ```
 *\*Leave CP2102 `3V3` unconnected if using the STM32 Blue Pill's onboard `3.3V` regulator via `+5V`.*
 

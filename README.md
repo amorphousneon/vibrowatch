@@ -24,6 +24,10 @@ STM32 Blue Pill (PA0 ADC, 1000 Hz phase-locked)
   ├──► PA1 (optional/hw)   ──► Active Buzzer
   └──► UART (115200 baud)  ──► CP2102 USB-to-TTL ──► Desktop GUI (Rust / Python)
 ```
+---
+<p align="center">
+  <img src="assets/cd.png" alt="VibroWatch Circuit Diagram" width="750">
+</p>
 
 ---
 
@@ -39,7 +43,6 @@ STM32 Blue Pill (PA0 ADC, 1000 Hz phase-locked)
 | 100 kΩ resistors | 2 | Voltage divider setting 1.65 V DC bias |
 | 1N4148 diodes | 2 | Signal node clamping protection |
 | 10 µF electrolytic capacitor | 1 | Signal node to GND |
-| Active buzzer | 1 | Wired to `PA1` (not yet driven in `v7` firmware) |
 
 ---
 
@@ -90,7 +93,7 @@ All components below meet at a single breadboard row (**Signal Node**) feeding *
 - **10 µF Capacitor:** Positive leg → Signal Node; negative leg → Common `GND`.
 
 > **Breadboard Verification Checklist**
-> - **LM358 Pin 2 (`IN1-`)** must be jumpered directly to **Pin 1 (`OUT1`)** to close the unity-gain voltage-follower feedback loop—do **not** leave it floating.
+> - **LM358 Pin 2 (`IN1-`)** must be jumpered directly to **Pin 1 (`OUT1`)** to close the unity-gain voltage-follower feedback loop—do **not** leave it floating. (i guess lol?)
 > - **LM358 Pin 8 (`VCC`)** must be connected to **`3.3V` or `5V`**, **not** `GND`.
 
 ---
@@ -334,7 +337,6 @@ vibrowatch/
 - **Single-channel sensing:** Currently reads one piezo transducer on `PA0`. Scaling to multiple nodes can be done with an analog multiplexer (e.g., `74HC4067`).
 - **Sampling vs. UART blocking:** The 64 raw samples are printed synchronously inside `loop()` after each acquisition window, which creates a brief gap between consecutive sampling bursts.
 - **ADC resolution:** While the STM32F103 ADC hardware is 12-bit, the default Arduino `analogRead()` scale centers the 1.65 V DC bias around `512` counts (matching `CENTER_Y = 512.0` in the GUI). Update `CENTER_Y` and `IMPACT_THRESHOLD` if you call `analogReadResolution(12)`.
-- **Buzzer pin:** `PA1` is included in the hardware schematic for an active buzzer, though the `v7` firmware does not currently drive it.
 - **Prebuilt binaries:** Committed executables live under `target/`; rebuild locally with `cargo build --release` if targeting a different platform or verifying source integrity.
 
 ---
